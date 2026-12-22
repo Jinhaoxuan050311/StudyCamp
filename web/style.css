@@ -1,0 +1,122 @@
+:root {
+  --pine: #16493b; --muted: #56685d; --line: #d7dfd4; --paper: #fffefa;
+  background: #f4f5ee; color: #173b31;
+  font: 16px/1.58 "Microsoft YaHei", system-ui, sans-serif;
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p { margin: 0 }
+button, input, select, textarea { color: inherit; font: inherit }
+button { border: 0; font-size: .92rem; font-weight: 650; background: transparent; padding: 6px 9px; border-radius: 9px; cursor: pointer }
+button:enabled:hover { background: #e7f0e2 }
+button:active { transform: translateY(1px) }
+button:disabled { opacity: .5; cursor: default }
+:focus-visible { outline: solid 3px #16897b; outline-offset: 2px }
+h2 { font-size: 1.3rem }
+h3 { font-size: 1.17rem; line-height: 1.35; overflow-wrap: anywhere }
+.wrap { width: min(1160px, 92%); margin: auto }
+header { background: var(--paper); border-bottom: solid 1px var(--line) }
+header .wrap, .brand, nav, .heading, .summary, .top, .score, .affix, .step, #actions { display: flex; align-items: center; gap: 10px }
+header .wrap { min-height: 70px; gap: 30px }
+.brand { font-size: 1.23rem; font-weight: 850 }
+nav { color: var(--muted); gap: 16px }
+#refresh { margin-left: auto; color: var(--pine); font-weight: 500 }
+#refresh:before { content: ''; display: inline-block; width: 9px; height: 9px; background: #60ac6d; border-radius: 50%; margin-right: 7px }
+#refresh.bad:before { background: #d88428 }
+.hero { position: relative; isolation: isolate; overflow: hidden; background: var(--pine); box-shadow: 0 4px 0 #0c3024; color: white; border-radius: 19px; margin: 26px 0 32px }
+.land { position: absolute; inset: 0 0 0 26%; z-index: -1; background: linear-gradient(#7bcac5,#cbebbc 80%); mask-image: linear-gradient(90deg, transparent, #000 35%) }
+.sky { width: 100%; height: 100%; position: absolute; bottom: 0; right: 0 }
+.intro { padding: 32px 3.4%; width: max-content; max-width: 100% }
+#today { color: #d7efc7; font-weight: 600; font-size: .93rem }
+h1 { font-size: clamp(1.9rem,3.4vw,2.7rem); margin: 4px 0 12px; letter-spacing: .03em }
+.summary { color: #ffe890; font-weight: 700; font-size: .93rem; flex-wrap: wrap }
+.summary b, .score strong, .points { font-family: Consolas, monospace }
+.summary b { font-size: 1.25rem }
+#cleared { color: #f5f6d9; border-left: 1px solid #ffffff80; padding-left: 12px }
+section { scroll-margin-top: 20px }
+.heading, .score, .affix { justify-content: space-between }
+.heading { margin-bottom: 14px }
+.primary { color: white; background: var(--pine); box-shadow: 0 2px #0c3125; padding: 8px 15px }
+.primary:enabled:hover { background: #24654d }
+#cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; margin-bottom: 36px }
+.card, #list, dialog { background: var(--paper); border-radius: 16px; box-shadow: 0 3px #e1e6db; border: 1px solid var(--line) }
+.card { --deep: #533e99; --tint: #ede8ff; --bar: #8a6acd; padding: 20px; display: flex; flex-direction: column; gap: 13px; min-width: 0 }
+.card:nth-child(2n) { --deep: #904019; --tint: #ffe9d5; --bar: #e98848 }
+.card.practice { --deep: #146650; --tint: #def3e8; --bar: #43a08b }
+.card .icon { background: var(--tint); width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center; color: var(--deep); flex: none }
+.top small { display: block; color: var(--deep); font-weight: 600 }
+.top button { color: var(--muted); margin-left: auto; flex: none }
+small, .sub, footer { font-size: .89rem; color: var(--muted) }
+.score strong { font-size: 1.85rem; line-height: 1.1; letter-spacing: -.03em }
+.score strong small { font-size: 1.2rem; color: var(--deep) }
+.points { color: var(--deep); background: var(--tint); border-radius: 6px; font-weight: bold; padding: 2px 8px; font-size: 1.06rem }
+.bar { position: relative; height: 16px; background: #e9ede3; padding: 2px; margin: 10px 0 7px; border-radius: 4px }
+.bar i { display: block; height: 100%; background: var(--bar); border-radius: 3px; box-shadow: inset 0 3px #ffffff4f }
+.bar:after { position: absolute; content: ''; inset: 0; background: repeating-linear-gradient(to right, transparent 0 calc(var(--unit,10%) - 2px), var(--paper) calc(var(--unit,10%) - 2px) var(--unit,10%)) }
+.practice .bar { --unit: 20% }
+.steps { border-top: 1px dashed #c9d1c4; padding-top: 8px; flex: 1 }
+.step { justify-content: space-between; padding: 6px 0; gap: 6px }
+.step > div:first-child { min-width: 0; overflow-wrap: anywhere; font-weight: 650 }
+.step small { display: block; font-weight: 400; font-variant-numeric: tabular-nums }
+.step .buttons { display: flex; align-items: center; gap: 6px; flex: none }
+.step button { background: #eef1e8; min-width: 34px; height: 34px; padding: 3px 7px; font-weight: 700; color: var(--deep) }
+.step button.gain, .card .check { color: var(--deep); background: var(--tint) }
+.step button:enabled:hover, .check:enabled:hover { color: white; background: var(--deep) }
+.check:disabled { opacity: 1; background: #f0f2eb; color: var(--muted) }
+.step button.gain { padding: 4px 11px }
+.explain { margin-top: auto; text-align: center; padding: 6px }
+#list { padding: 2px 20px }
+.work { display: grid; grid-template-columns: 30px minmax(0,1fr) auto auto; align-items: center; gap: 12px; padding: 13px 0 }
+.work + .work { border-top: 1px solid var(--line) }
+.work b, .work small, .work p { overflow-wrap: anywhere }
+.work small { display: block }
+.work p { white-space: pre-wrap }
+.work input, .topic input { width: 21px; height: 21px; accent-color: var(--pine); cursor: pointer }
+.work time { font-size: .93rem; font-weight: 600; color: var(--muted) }
+.work time.late { color: #a54117 }
+.done b { text-decoration: line-through; color: var(--muted) }
+.empty { padding: 26px 2px; text-align: center; color: var(--muted) }
+footer { margin: 22px 0 32px }
+dialog { color: inherit; padding: 23px; width: min(560px,94vw); max-height: 88vh; box-shadow: 0 16px 60px #102d2830 }
+dialog::backdrop { background: #10291f75 }
+dialog .close { font-size: 1.4rem; padding: 0 10px }
+#fields { display: grid; gap: 13px; overflow-wrap: anywhere }
+#fields label { display: grid; gap: 5px; font-size: .92rem; font-weight: 600 }
+#fields .topic { display: flex; align-items: center; gap: 10px }
+input:not([type=checkbox]), textarea, select { width: 100%; min-width: 0; border-radius: 7px; border: 1px solid #b8c9bd; padding: 8px; background: white; font-weight: 400 }
+textarea { resize: vertical; min-height: 88px }
+fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 12px; min-width: 0; margin: 0 }
+legend { font-weight: 700 }
+.group { display: grid; grid-template-columns: 1fr 82px 82px; gap: 8px }
+.group + .group { margin-top: 9px }
+.pair { grid-template-columns: repeat(2,minmax(0,1fr)) }
+#actions { margin-top: 18px; justify-content: flex-end; flex-wrap: wrap }
+.danger { background: #ffe8e0; color: #9f3219; margin-right: auto }
+#error, #problem { background: #ffe9db; color: #863b16; padding: 12px; border-radius: 9px; margin: 12px 0; overflow-wrap: anywhere }
+#toast { position: fixed; z-index: 2; bottom: 28px; left: 50%; transform: translateX(-50%); background: var(--pine); box-shadow: 0 4px #102f22; color: #fff9d3; width: max-content; max-width: 90%; padding: 10px 20px; border-radius: 12px; font-weight: 650 }
+@media (max-width: 1020px) { #cards { grid-template-columns: repeat(2,minmax(0,1fr)) } .land { left: 30% } }
+@media (max-width: 740px) {
+  header .wrap { gap: 10px; flex-wrap: wrap; padding: 12px 0 }
+  nav { gap: 1px }
+  #cards { grid-template-columns: 1fr }
+  .hero { margin: 18px 0 24px }
+  .intro { padding: 20px }
+  .land { left: 40%; mask-image: linear-gradient(90deg,transparent,#000 70%) }
+  .sky { width: 165%; right: -20% }
+  .work { grid-template-columns: 24px minmax(0,1fr) auto; gap: 7px 12px }
+  .work time { grid-column: 2; font-size: .88rem }
+  .work button { grid-row: 1 / 3; grid-column: 3 }
+}
+@media (max-width: 560px) {
+  nav { order: 3; width: 100%; justify-content: space-around }
+  .intro { padding: 16px }
+  .summary { max-width: 160px; gap: 2px; align-items: flex-start; flex-direction: column }
+  #cleared { border: none; padding: 0 }
+  .card { padding: 16px }
+  #list { padding: 0 12px }
+  .group { grid-template-columns: minmax(0,1fr) 60px 63px; gap: 4px }
+  .pair { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  dialog { padding: 16px }
+  input:not([type=checkbox]) { padding: 7px 4px }
+}
+@media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto } }

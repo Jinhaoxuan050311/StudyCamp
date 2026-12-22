@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174639">
+  <meta name="referrer" content="no-referrer">
+  <title>学习营地 · Study Camp</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><svg width="34" height="34" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#16483b"/><path d="M15 4h3v6h5v4h5v4h-5v4h-5v6h-4v-6H9v-4H4v-4h5v-4h6z" fill="#ffdf79"/><path d="M14 12h4v8h-4z" fill="#fffada"/></svg>学习营地</div>
+    <nav aria-label="看板"><button id="goCourses">课程</button><button id="goWork">作业</button><button id="help">升级规则与备份</button></nav>
+    <button id="refresh" title="重新读取本地记录">正在连接</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="land" aria-hidden="true">
+  <svg class="sky" viewBox="0 0 520 160" preserveAspectRatio="xMaxYMax meet" shape-rendering="crispEdges">
+    <defs>
+     <g id="pine"><path fill="#175342" d="M8 0h4v5h3v6h3v5h-3v4h4v6h3v5h-9v7H8v-7H0v-5h3v-6h4v-4H4v-5h2V5h2z"/><path fill="#39805c" d="M8 3h2v12H6v-4h2zm0 17h3v8H3v-3h3v-3h2z"/></g>
+     <g id="cloud" fill="#f6f5ce"><path d="M0 12h8V7h10V3h6V0h15v4h9v6h10v3h8v3H0z"/></g>
+    </defs>
+    <path fill="#ffe58c" d="M357 20h24v4h9v6h6v8h4v25h-4v8h-7v6h-9v4h-23v-4h-9v-6h-6v-8h-4V38h4v-8h6v-6h9z"/>
+    <use href="#cloud" x="230" y="26"/><use href="#cloud" x="377" y="48"/><use href="#cloud" transform="translate(123 61) scale(.6)"/>
+    <path fill="#79bca8" d="M0 130h41v-9h21v-7h35v-10h19V93h12v-6h10v-7h12v-7h14v5h12v8h20v-9h13v-7h16v-8h12V51h15v-6h8v6h9v10h11v9h18v12h17v8h12v-6h19V74h20v-7h14v6h10v9h25V68h31V55h43V45h30v115H0z"/>
+    <path fill="#def0c9" d="M225 62h12V51h15v-6h8v6h9v10h11v9h-17v-5h-13v8h-10v-6h-15z"/>
+    <path fill="#398b72" d="M0 117h75v-8h30v-5h42v-9h28v-6h18v8h23v7h25v9h24v7h41v10h36v-14h30v-7h27V92h28V81h33V71h32v-8h28v97H0z"/>
+    <path fill="#a6d9be" d="M166 126h275v34H166z"/><path stroke="#e2f2cd" stroke-width="2" d="M273 134h20m37 4h30m-60 12h15m50-4h16m-131-2h12"/>
+    <path fill="none" stroke="#244c46" stroke-width="4" d="M180 94h237M218 130V68h10v62m132 0V68h10v62"/>
+    <path fill="none" stroke="#264c44" stroke-width="2" d="M171 93l51-25q71 50 144 0l54 26M198 81v14m12-21v20m34-13v15m18-8v8m63-8v7m18-14v15m42-19v18m16-11v12"/>
+    <path stroke="#fff2ad" stroke-width="3" d="M171 91h246M222 67v61m142-61v61"/><path fill="#ff7546" d="M221 53h15v7h-15zm142 0h14v7h-14z"/><path stroke="#234c40" stroke-width="2" d="M221 52v15m142-15v15"/>
+    <path fill="#28654d" d="M0 119h48v-10h57V98h59v5h24v9h15v14h40v15h45v19H0zm520-27h-63v10h-30v14h-34v13h-23v11h-27v20h177z"/>
+    <path fill="#9cc95f" d="M0 110h54v-9h66v-8h45v7h25v8h15v7h-30v-5h-55v6H0zm520-20h-63v11h-30v13h-32v7h53v-11h25V99h47z"/>
+    <use href="#pine" transform="translate(74 47) scale(1.8)"/><use href="#pine" x="114" y="70"/><use href="#pine" transform="translate(440 57) scale(1.6)"/><use href="#pine" transform="translate(464 25) scale(2.4)"/><use href="#pine" x="402" y="82"/>
+    <path fill="#164738" d="M0 135h81v-6h50v6h44v12h44v7h96v6H0zm520-20h-43v7h-26v14h-26v7h-34v9h-35v8h164z"/>
+    <g transform="translate(139 76)"><path fill="#183b31" d="M5 0h18v3h3v12h-4v8h5v6H2v-6h4v-9H2V5h3z"/><path fill="#ffc755" d="M5 3h17v5h6v3H2V8h3z"/><path fill="#ffdcad" d="M14 12h9v5h-9z"/><path fill="#fa7a51" d="M6 17h7v10H6z"/><path fill="#fdf1c4" d="M15 19h5v6h-5z"/></g>
+  </svg></div>
+    <div class="intro">
+      <div id="today"></div>
+      <h1>我的学习任务</h1>
+      <div class="summary"><b id="xp">✦　— XP</b><span id="cleared"></span></div>
+    </div>
+  </section>
+  <p id="error" role="alert" hidden></p>
+  <section id="missions">
+    <div class="heading"><h2>我的课程</h2><button id="newCourse" class="primary" disabled>＋ 添加课程</button></div>
+    <div id="cards"><p>正在读取本地记录…</p></div>
+  </section>
+  <section id="homework">
+    <div class="heading"><h2>作业清单</h2><button id="newWork" class="primary" disabled>＋ 添加作业</button></div>
+    <div id="list"></div>
+  </section>
+  <footer>数据保存在本机，考试和作业时间使用电脑本地时区。</footer>
+</main>
+<dialog id="panel" aria-labelledby="title">
+  <div class="heading"><h2 id="title"></h2><button class="close" id="close" aria-label="关闭对话框">×</button></div>
+  <form id="editor"><div id="fields"></div><p id="problem" role="alert" hidden></p><div id="actions"></div></form>
+</dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
