@@ -1,0 +1,15 @@
+/bin/
+/.build/
+*.user
+*.suo
+.vs/
+.vscode/
+*.bak
+*.lock
+*.tmp
+*.zip
+state.json
+position.txt
+*.log
+Thumbs.db
+.DS_Store
